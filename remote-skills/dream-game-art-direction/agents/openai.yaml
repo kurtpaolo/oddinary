@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dream Game Art Direction"
+  short_description: "Design and review Dream Game 3D pixel art"
+  default_prompt: "Use $dream-game-art-direction to review this Dream Game scene and prioritize the fixes that matter in motion."
