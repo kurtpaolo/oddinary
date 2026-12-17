@@ -86,7 +86,11 @@ Shader "Crossing/River" {
     c+=(.025*(small-.52)+.115*glint*smoothstep(.32,.71,film))*(1-_Still);
     }
     float sun=Sun(v.p,float3(0,1,0));
-    if(sun<.6)c=lerp(c,float3(.038,.086,.185),.61);
+    if(_Terrace>.5){
+        // Daylight scatters into the narrow stream even under the arch.
+        c+=float3(.018,.157,.127)*depth_fade_raw;
+        c=lerp(c*float3(.53,.61,.79),c,sun);
+    }else if(sun<.6)c=lerp(c,float3(.038,.086,.185),.61);
     float limit=.144+.015*sin(dot(p,float2(1.6,2.7))+t);
     // Reject nearly parallel shoal beds. Only a narrow depth transition foams.
     float contact=abs(depth-surface)<limit && fwidth(depth-surface)>.07?1:0;

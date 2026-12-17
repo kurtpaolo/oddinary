@@ -1,5 +1,11 @@
 # Art direction and rendering
 
+## 18 December 2026 · Test 02M evidence
+
+Sunlit Terrace now uses six material values on the shared 384 × 216 Fixed High and 480 × 270 Free High grids. The outline comparison changed 18,074 of 129,600 native pixels. Without ink the tabletop projects beyond its shadowed pedestal, the eaves shade the windows and the bronze pull casts a separate shadow on the door. Idle actor masks measured 26 pixels at arrival and 25 at the ledge, including the weapon. The earlier two regions retain Lab mapping. Visual acceptance in motion remains open.
+
+[Review](../../Test02-Evidence/20261217-BlackShores-02M/Test02M-Review.md) · [3D proof](../../Test02-Evidence/20261217-BlackShores-02M/Test02M-3D-Proof.png) · [Measurements](../../Test02-Evidence/20261217-BlackShores-02M/Verification.json) · Awaiting Kurt and Antigravity. Test 03 stays on hold.
+
 **Dream Game · Plan 02 / 07 · Updated 17 December 2026**  
 Use this plan for environments, characters, props, lighting, shaders, UI integration and visual reviews.
 

@@ -61,10 +61,10 @@ public partial class Valley {
 
     void Conifer(Vector3 p,float h,bool frost){
         RecordTree(p,h,frost?"snow":"pine");
-        float clear=Clamp(.31f*h,2.62f,4.1f);
+        float clear=Clamp(.31f*h,2.62f,terrace?4:4.1f);
         canopy.treeBase=p.y;canopy.treeHeight=h;
         pine.kind=18;
-        int day=frontier?wood:0x9e95ab,shade=frontier?bark:slate;
+        int day=frontier||terrace?wood:0x9e95ab,shade=frontier||terrace?bark:slate;
         // Let the windward cypress lean away from the Shoals landing sightline.
         // Its rooted lower trunk and the fixed camera keep their original positions.
         bool windward=!frontier && (p-P(-28,-29)).sqrMagnitude<5;
@@ -77,7 +77,7 @@ public partial class Valley {
             pine.Rock(p+U*h*.34f,new(.55f,h*.71f,.56f),.54f,day,shade,7);
             pine.Rock(p+U*h*.79f,new(.28f,h*.29f,.28f),.32f,day,shade,6,h);
         }
-        pine.Rock(p+U*.14f,new(1.25f,.58f,1.08f),.39f,frontier?0x694c3c:steel,frontier?bark:basalt,6,h);
+        pine.Rock(p+U*.14f,new(1.25f,.58f,1.08f),.39f,frontier||terrace?0x694c3c:steel,frontier||terrace?bark:basalt,6,h);
         canopy.kind=frost?16:14;
         // Each whorl interleaves with the one below. Keep daylight between the tips.
         for(int k=0;k<6;k++){

@@ -3,7 +3,8 @@
 float _Clock, _WindPhase, _Neutral, _Still, _CastingSun;
 float3 _Io;
 float4 _Beds[14];
-float _Frontier;
+#include "DepthAndSun.hlsl"
+float _Frontier,_MirrorView;
 float _OcclusionOpen,_IoFade;
 float4 _IoPixel;
 void RoofClip(float mode,float2 at){
@@ -65,12 +66,15 @@ Fields Aligned(V v){
     if(abs(v.mode-17)<.1)o.eligibility.b=.62;
     if((v.mode>13.5&&v.mode<16.5)||abs(v.mode-18)<.1)o.eligibility.b=.72;
     if(abs(v.mode-7)<.1||abs(v.mode-11)<.1&&abs(v.n.y)<.55)o.eligibility.b=.45;
+    if(_Terrace>.5){
+        o.eligibility=_Ink;
+        o.eligibility.b=max(0,v.mode)/255.;
+    }
     #ifdef RIVER
     o.eligibility.a=1;
     #endif
     return o;
 }
-#include "DepthAndSun.hlsl"
 #include "Alpine.hlsl"
 float4 Tone(V v):SV_Target {
     if(_CastingSun>.5)return v.pos.zzzz;
@@ -78,6 +82,28 @@ float4 Tone(V v):SV_Target {
 
     float light=dot(normalize(v.n),_MainLightPosition.xyz);
     float lit=Sun(v.p,abs(v.mode-1)<.1?float3(0,1,0):normalize(v.n));
+    if(_Terrace>.5){
+        float3 key=v.sun.rgb;
+        if(v.mode==24){
+            // Staggered limestone flags. Fade mortar when the joint is subpixel.
+            float2 tile=v.p.xz/float2(1.38,.94);
+            float span=max(fwidth(tile.x),fwidth(tile.y));
+            tile.x+=floor(tile.y)*.5;
+            float2 border=min(frac(tile),1-frac(tile));
+            float tint=frac(dot(floor(tile),float2(.314,.173)));
+            float mortar=1-smoothstep(.013,.041,min(border.x,border.y));
+            key*=1+((tint-.5)*.095-.14*mortar)*(1-smoothstep(.1,.28,span));
+        }
+        if(v.mode==27){
+            float stripe=floor(v.p.x*13);
+            float phase=frac(stripe*.618)*2.13;
+            float flow=frac(v.p.y*(.36+.11*phase)+_Clock*(.95+.13*phase)+phase);
+            key*=.85+.19*frac(stripe*.381);
+            if(flow<.054||v.p.y< -.97+.11*phase||v.n.y>.78)key=float3(.79,.965,.945);
+        }
+        if(_MirrorView>.5)key=lerp(v.cool.rgb,key,.19+.81*lit*saturate(light*1.65));
+        return float4(SRGBToLinear(key),1);
+    }
     float3 c=light>.55?v.sun.rgb:light>.05?lerp(v.cool.rgb,v.sun.rgb,.58):v.cool.rgb;
     if(lit<.6&&light>.05)c=lerp(v.cool.rgb,float3(.094,.118,.22),.36);
     if(abs(v.mode-1)<.01)c=lit>.5?v.sun.rgb:v.cool.rgb;

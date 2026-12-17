@@ -9,14 +9,14 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 public static class CrossingBuild {
-    [MenuItem("Dream Game/Build Test 02L")]
+    [MenuItem("Dream Game/Build Test 02M")]
     public static void Run(){
-        string home=Path.GetFullPath("../Test02-Evidence/20261217-BlackShores-02L-Relief");
+        string home=Path.GetFullPath("../Test02-Evidence/20261217-BlackShores-02M");
         string target=Environment.GetEnvironmentVariable("DG_EVIDENCE");
         string dir=target??Path.Combine(home,"Rebuilds",DateTime.Now.ToString("yyyyMMdd-HHmmss-fff"));
         if(!string.Equals(Path.GetFullPath(dir),home,StringComparison.OrdinalIgnoreCase)){
             Directory.CreateDirectory(dir);
-            foreach(string file in new[]{"Capture.ps1","Encode.py","Document.ps1","Play-BlackShores-02L.cmd","Proof.py","Verify.py","Bordered.ps1"})
+            foreach(string file in new[]{"Capture.ps1","Encode.py","Play-BlackShores-02M.cmd","Proof.py","Verify.py","Bordered.ps1"})
                 if(File.Exists(Path.Combine(home,file)))File.Copy(Path.Combine(home,file),Path.Combine(dir,file),false);
         }
         Directory.CreateDirectory(dir+"/Logs");
@@ -62,7 +62,7 @@ public static class CrossingBuild {
         PlayerSettings.runInBackground=true; PlayerSettings.resizableWindow=true;
         PlayerSettings.SplashScreen.show=false;
         var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
-        new GameObject("Obsidian Shoals | Test 02L").AddComponent<Crossing>();
+        new GameObject("Sunlit Terrace | Test 02M").AddComponent<Crossing>();
         const string path="Assets/Shoals.unity";
         EditorSceneManager.SaveScene(scene,path);
         EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(path,true)};
@@ -75,6 +75,5 @@ public static class CrossingBuild {
         string result=$"{DateTime.Now:O}  Unity {Application.unityVersion} URP {pkg.version} {SystemInfo.graphicsDeviceName} {SystemInfo.graphicsDeviceType} {PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone)} {s.platform} {s.result} errors {s.totalErrors} warnings {s.totalWarnings} seconds {s.totalTime.TotalSeconds:F2} bytes {s.totalSize} TEMP={Path.GetTempPath()}";
         Debug.Log(result); File.WriteAllText(dir+"/Logs/summary-"+stamp+".txt",result);
         if(s.result!=BuildResult.Succeeded)throw new Exception(result);
-        // The review operator runs Document.ps1 explicitly once after checking the build.
     }
 }

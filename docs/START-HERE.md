@@ -1,5 +1,17 @@
 # Dream Game | Start here
 
+## 18 December 2026 · Test 02M | Sunlit Terrace is playable
+
+[Play Test 02M](../Test02-Evidence/20261217-BlackShores-02M/Play-BlackShores-02M.cmd) · [71.8-second showcase](../Test02-Evidence/20261217-BlackShores-02M/Sunlit-Terrace-Showcase.mp4) · [3D proof sheet](../Test02-Evidence/20261217-BlackShores-02M/Test02M-3D-Proof.png) · [Review and fixes](../Test02-Evidence/20261217-BlackShores-02M/Test02M-Review.md) · [Verification](../Test02-Evidence/20261217-BlackShores-02M/Verification.json)
+
+Start at the watchhouse. Cross the courtyard to the steps and bordered ramp, or descend the southern stairs to the arched bridge. Esc → Maps → Load & Travel opens Obsidian Shoals and Verdant Frontier. R returns to the current arrival. For Free orbit, switch Fixed camera angle off in Settings → Video and hold the right mouse button.
+
+The Windows x64 Mono build finished with zero errors and warnings. The route reached 22/22 stops. All 100 lane runs stayed grounded and the 13 scene and camera checks passed. One bordered 1080p pass on the RX 6600 recorded 0 of 3,840 intervals at or above 16.7 ms. The longest was 6.1175 ms.
+
+Kurt and Antigravity still need to judge the visuals and movement. Recognition of height and cover in under 150 ms has not been measured with players. **Test 03 remains on hold.**
+
+## Original Test 02M assignment
+
 **17 December 2026 · Test 02L / 02L-Relief Audited → Test 02M Assigned to GPT-6.3 Astra (Architectural 3D Volume, Lighting & Spatial Readability Reset: Per-Material 4–6 Band Stepped Toon + Real Contact AO & Specular Bevels + Focused `~50×50 m` Handcrafted `Sunlit Terrace` 3-Terrace Benchmark Slice + Red Giraffe Tactile Props + Visual Benchmark Pack on `D:`). Test 03 remains on hold.**
 
 **02L-Relief → 02M Reset Directive (Kurt & Antigravity, 17 Dec 2026):** Reviewing `02L-Relief` side-by-side against Red Giraffe’s tactile 3D diner (`red-giraffe-01-diner-3d-volume.jpg`, `red-giraffe-05-bevel-outlines.jpg`) and Fawndell’s 3D terraced clearing (`fawndell-01`–`05`) revealed why our recent builds felt increasingly flat/2D-slapped: global 32-swatch `Nearest(Lab)` crushing starved materials to 2–3 flat bands, binary `light > 0.07` switches + 2D `sin()` squiggles replaced real 3D slope lighting & Contact AO, smooth rubber-sheet multi-climate islands clashed adjacent biomes, bare C# boxes lacked beveled overhangs/recesses, and `02L-Relief` regressed to `31 / 7,680` spikes `>= 16.7 ms` (worst `30.549 ms`). **Test 02M** (`D:\Dream Game\Test02-Evidence\20261217-BlackShores-02M`, see [SKILL.md](remote-skills/dream-game-art-direction/SKILL.md), [DG-02](DG-02-Art-Direction.md), [DG-05](DG-05-VFX.md), [DG-06](DG-06-Maps.md), and [dream_game_astra_visual_redesign_handoff.md](dream_game_astra_visual_redesign_handoff.md) Section `0K`) resets our 3D quality bar on one focused `~50×50 m` single-biome benchmark slice (**`Sunlit Terrace`**, default startup map; `Obsidian Shoals` & `Verdant Frontier` kept in Pause → `Maps`):

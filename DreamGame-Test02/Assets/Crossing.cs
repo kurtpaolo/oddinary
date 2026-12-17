@@ -31,7 +31,7 @@ public partial class Crossing:MonoBehaviour {
         RenderSettings.sun=sun;
         Shader.SetGlobalFloat("_G",.69f);Shader.SetGlobalFloat("_NearFade",.7f);
         Shader.SetGlobalFloat("_EdgeDepthBias",.32f);Shader.SetGlobalFloat("_EdgeNormalBias",.29f);
-        Settings();LoadRegion(false);
+        Settings();LoadRegion(task==""||task.StartsWith("terrace")||task=="bench"?Region.Terrace:Region.Shoals);
         if(task!="")StartCoroutine(Study());
     }
     void Draw(float alpha,float headLead=0){

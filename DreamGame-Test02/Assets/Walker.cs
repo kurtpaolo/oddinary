@@ -44,6 +44,11 @@ public partial class Walker {
     public int tick,events,blocks,recoveries;
 
     public string floor,barrier;
+    Collider floorMesh;
+    void OnFloor(RaycastHit hit){
+        if(hit.collider==floorMesh)return;
+        floorMesh=hit.collider;floor=floorMesh.name;
+    }
     public class Foot {
         public Vector3 sole,from,target,lockPoint;
         public float bearing,fromYaw,toYaw,elapsed,duration;
@@ -98,7 +103,7 @@ public partial class Walker {
             if(!Site.Probe(lastSafe,out ground)||!Valid(ground.point))
                 if(!Site.Probe(WorldMap.Current.SpawnPoint,out ground)||!Valid(ground.point))throw new Exception("No anchor");
         }
-        pos=oldPos=lastSafe=ground.point;normal=ground.normal;floor=ground.collider.name;
+        pos=oldPos=lastSafe=ground.point;normal=ground.normal;OnFloor(ground);
         followY=pos.y; yaw=oldYaw=safeYaw=face;axis=Aim(face);distance=clock=speed=0;tick=events=blocks=next=0;
         touchdown=stridePhase=cushion=lunge=0; velocity=burst=Vector3.zero; lift=vertical=lean=0;
         CancelAttack();Enter(State.Grounded);dashStart=flashTick=-1000;groundY=pos.y;
@@ -371,7 +376,7 @@ public partial class Walker {
             pos=v;Plunge();return;
         }
         if(ground&&v.y<=h.point.y+.002f&&vertical<=0){
-            pos=h.point;groundY=pos.y;vertical=0;floor=h.collider.name;
+            pos=h.point;groundY=pos.y;vertical=0;OnFloor(h);
             lastDrop=peak-pos.y;airUsed=slamUsed=false;airPause=0;
             Enter(lastDrop>2.8f?State.LandingRoll:State.Grounded);
             if(lastDrop>.06f){cushion=lastDrop>.65f?1:.55f;Burst(pos,lastDrop>2.8f?18:lastDrop>.65f?8:3);}
@@ -411,7 +416,7 @@ public partial class Walker {
             Enter(State.Swimming);return;
         }
         if(h.point.y<pos.y-.07f)cushion=Max(.21f,cushion);
-        pos=h.point;groundY=pos.y;floor=h.collider.name;normal=h.normal;
+        pos=h.point;groundY=pos.y;OnFloor(h);normal=h.normal;
         if(tick%5==0){
             bool safe=true;
             for(int i=0;i<4;i++){
@@ -458,7 +463,7 @@ public partial class Walker {
             return;
         }
         if(pos.y>groundY+.002f)return;
-        pos=hit.point;normal=hit.normal;floor=hit.collider.name;
+        pos=hit.point;normal=hit.normal;OnFloor(hit);
         vertical=0;lastDrop=peak-pos.y;slamTick=tick;
         slamCenter=pos+PinOffset(yaw);
         if(Support(slamCenter,out var at)&&Abs(at.point.y-pos.y)<.17f)slamCenter=at.point;

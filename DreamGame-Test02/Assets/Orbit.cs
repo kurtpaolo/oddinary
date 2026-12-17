@@ -135,6 +135,7 @@ public partial class Lens {
     public const int mapSize=2048;
     public const float span=112;
     void BeginView(ScriptableRenderContext context,Camera cam){
+        Shader.SetGlobalFloat("_MirrorView",cam==mirror||cam==basinMirror?1:0);
         if(cam!=sunView)return;
         Shader.SetGlobalTexture("_WorldSun",Texture2D.blackTexture);
         Shader.SetGlobalFloat("_CastingSun",1);
@@ -167,7 +168,9 @@ public partial class Lens {
         }
         var r=RenderSettings.sun.transform.rotation;
         var b=Quaternion.Inverse(r)*actor;
-        float q=span/mapSize;
+        float extent=WorldMap.Current.terrace?48:span;
+        sunView.orthographicSize=extent*.5f;
+        float q=extent/mapSize;
         lightCell=new(Round(b.x/q),Round(b.y/q),Round(b.z/q));
         sunView.transform.SetPositionAndRotation(r*(lightCell*q-Vector3.forward*80),r);
         // The sampled RFloat target uses positive UV Y with the non-RT projection.

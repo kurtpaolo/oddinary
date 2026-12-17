@@ -3,6 +3,7 @@ using UnityEngine.Rendering.Universal;
 using static UnityEngine.Mathf;
 
 public partial class Lens {
+    public static Camera MainView {get;private set;}
     public Camera scene,display,mirror,basinMirror;
     public RenderTexture grid,reflection,basinImage;
     public readonly float width=24; public float scale,q;
@@ -26,7 +27,7 @@ public partial class Lens {
         return cam;
     }
     public Lens(){
-        scene=View("Scene Camera",1|1<<WorldMap.Crown|1<<Site.Cliff|1<<Forms.Detail|1<<20|1<<19|1<<8|1<<9|1<<10|1<<Site.Solid|1<<Site.Tread|1<<Site.Roof|1<<Site.Water,-2,true);
+        MainView=scene=View("Scene Camera",1|1<<WorldMap.Crown|1<<Site.Cliff|1<<Forms.Detail|1<<20|1<<19|1<<8|1<<9|1<<10|1<<Site.Solid|1<<Site.Tread|1<<Site.Roof|1<<Site.Water,-2,true);
         mirror=View("Planar Camera",1|1<<WorldMap.Crown|1<<Site.Cliff|1<<Forms.Detail|1<<19|1<<8|1<<9|1<<10|1<<Site.Solid|1<<Site.Tread|1<<Site.Roof,-3,false);
         basinMirror=View("Spring reflection",mirror.cullingMask,-4,false);
         display=View("MAIN CAMERA",1<<18,1,false);display.tag="MainCamera";
@@ -111,10 +112,11 @@ public partial class Lens {
         // Reflect world Y, then reverse camera X so the reflected basis is right handed.
         float Weight(float level)=>tier==2?SmoothStep(0,1,InverseLerp(.12f,.55f,scene.transform.position.y-level)):0;
         float basin=WorldMap.Current.Basin;
-        float sea=Weight(-1.4f),spring=(basin>0||free||Abs(position.x+25)<34&&Abs(position.z+21)<36)?Weight(basin):0;
+        float level=WorldMap.Current.terrace?WorldMap.Stream:-1.4f;
+        float sea=Weight(level),spring=WorldMap.Current.terrace?0:(basin>0||free||Abs(position.x+25)<34&&Abs(position.z+21)<36)?Weight(basin):0;
         Shader.SetGlobalVector("_MirrorWeight",new Vector4(sea,spring,0,0));
         mirror.enabled=sea>0;
-        if(mirror.enabled)Reflect(mirror,-1.4f);
+        if(mirror.enabled)Reflect(mirror,level);
         basinMirror.enabled=spring>0;
         if(basinMirror.enabled)Reflect(basinMirror,basin);
     }

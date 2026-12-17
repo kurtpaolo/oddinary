@@ -1,5 +1,13 @@
 # Map design and open-world region architecture
 
+## 18 December 2026 · Test 02M evidence
+
+Sunlit Terrace starts at the watchhouse. The lower bank, courtyard and lookout stand at 0, 2.4 and 5.2 m. The stream is at −1.15 m. The ramp rises 2.8 m over 10.45 m and passed its 15° normal check. There are 29 rooted trees and 5,767 grass clusters. The join audit reported zero residual coplanar overlaps across 119,724 output triangles.
+
+A preflight uncovered a false swim below the courtyard. Continuous tread tops above the bevels fixed the missed floor probes. All 100 directional walk and sprint runs stayed grounded across 32,690 ticks. The 22-stop route finished without resets or swimming. The Maps round trip retired every previous mesh. Elevation and cover recognition in under 150 ms remains an untested human target.
+
+[Review](../../Test02-Evidence/20261217-BlackShores-02M/Test02M-Review.md) · [3D proof](../../Test02-Evidence/20261217-BlackShores-02M/Test02M-3D-Proof.png) · [Measurements](../../Test02-Evidence/20261217-BlackShores-02M/Verification.json) · Awaiting Kurt and Antigravity. Test 03 stays on hold.
+
 ## 17 December 2026 · Test 02L terrain and camera revision
 
 [Play Test 02L](Test02-Evidence/20261217-BlackShores-02L-Relief/Play-BlackShores-02L.cmd) · [16-second motion study](Test02-Evidence/20261217-BlackShores-02L-Relief/Frontier-Relief.mp4) · [Comparisons](Test02-Evidence/20261217-BlackShores-02L-Relief/Frontier-Comparison.png) · [Review](Test02-Evidence/20261217-BlackShores-02L-Relief/Frontier-Review.md) · [Measurements](Test02-Evidence/20261217-BlackShores-02L-Relief/Verification.json)

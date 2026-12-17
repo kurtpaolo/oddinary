@@ -108,9 +108,10 @@ public partial class Crossing {
         output=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);
         var tex=new Texture2D(lens.n+2,lens.h+2,TextureFormat.RGB24,false);
         Debug.Log($"Actual output {Screen.width}x{Screen.height} RG count {PixelFeature.executions}");
+        if(task.StartsWith("terrace")||bench){yield return TerraceStudy();yield break;}
         if(task=="relief"){yield return ReliefViews();yield break;}
         if(task=="trees"){yield return TreeViews();yield break;}
-        if(bench){yield return CompareTiming();yield break;}
+        if(task=="legacyBench"){yield return CompareTiming();yield break;}
         if(task=="scout"||task=="frontier"||task=="preview"||task=="actions"){yield return Expedition();yield break;}
         if(task=="show"){yield return Demonstrate(true);yield break;}
         if(scout){

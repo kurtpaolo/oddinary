@@ -47,7 +47,7 @@ public partial class Crossing {
     float Both(float channel)=>pref.mute?0:channel*pref.master;
     void Settings(){
         lens.display.gameObject.AddComponent<AudioListener>();
-        settingsFile=Path.Combine(task==""?Path.GetDirectoryName(Application.dataPath):dir,"Shoals-02L.json");
+        settingsFile=Path.Combine(task==""?Path.GetDirectoryName(Application.dataPath):dir,"Shoals-02M.json");
         if(task==""){
             pref=Preferences.Load(settingsFile);
             if(Arg("startFull")=="yes")pref.fullscreen=true;

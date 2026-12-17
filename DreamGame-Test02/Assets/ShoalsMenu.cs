@@ -36,7 +36,7 @@ public partial class Crossing {
         }
         Change(row==3);
     }
-    Rect TravelBox(int i)=>Box(65,321+i*237,220,53);
+    Rect TravelBox(int i)=>Box(65,277+i*182,220,48);
     Rect MapsBox=>Box(480,748,142,48);
     void Interact(bool click){
         bool Hit(Rect rect)=>click&&rect.Contains(pointer);
@@ -51,7 +51,7 @@ public partial class Crossing {
         if(page<2)return;
         if(Hit(BackBox)){Page(1);return;}
         if(page==5){
-            if(Hit(TravelBox(InFrontier?0:1)))StartCoroutine(Travel(!InFrontier));
+            for(int i=0;i<3;i++)if(valley.region!=(Region)i&&Hit(TravelBox(i))){StartCoroutine(Travel((Region)i));break;}
             return;
         }
         if(page!=4&&Hit(MapsBox)){Page(5);return;}
@@ -148,7 +148,7 @@ public partial class Crossing {
             Insignia();Label(117,34,"D R E A M    G A M E",15,cyan,true);
             Label(114,52,page==1?"Paused":page==5?"Maps":"Settings",41,ivory,true);
             if(page==1){
-                Label(43,139,InFrontier?"VERDANT FRONTIER":"OBSIDIAN SHOALS",16,muted,true);
+                Label(43,139,valley.terrace?"SUNLIT TERRACE":InFrontier?"VERDANT FRONTIER":"OBSIDIAN SHOALS",16,muted,true);
                 for(int i=0;i<4;i++){
                     var r=PauseItem(i);bool hot=Hover(r);
                     Fill(r,hot?over:panel);if(hot)Fill(Box(42,202+i*76,4,62),cyan);
@@ -158,13 +158,13 @@ public partial class Crossing {
                 Label(44,535,"ESC   /   Return to game",17,muted);
             }else if(page==5){
                 Label(42,139,"Choose an arrival point",19,muted);
-                for(int i=0;i<2;i++){
-                    bool active=InFrontier==(i==1);int y=195+i*237;
-                    Fill(Box(40,y,582,207),panel);
-                    Fill(Box(40,y,4,207),i==0?cyan:0x9cc462);
-                    Label(65,y+19,i==0?"Obsidian Shoals":"Verdant Frontier",29,ivory,true);
-                    Label(65,y+72,i==0?"Basalt piers, tidal gardens and the observatory":"Whispering Forest, golden coast and Mt. Firmament",20,muted);
-                    if(active){Diamond(Box(71,y+143,18,18).center,10,cyan);Label(102,y+136,"ACTIVE",18,cyan,true);}
+                for(int i=0;i<3;i++){
+                    bool active=valley.region==(Region)i;int y=180+i*182;
+                    Fill(Box(40,y,582,164),panel);
+                    Fill(Box(40,y,4,164),i==2?0xffbb67:i==0?cyan:0x9cc462);
+                    Label(65,y+9,i==2?"Sunlit Terrace":i==0?"Obsidian Shoals":"Verdant Frontier",29,ivory,true);
+                    Label(65,y+54,i==2?"Courtyard, cascade and the ridge shrine":i==0?"Basalt piers, tidal gardens and the observatory":"Whispering Forest, golden coast and Mt. Firmament",20,muted);
+                    if(active){Diamond(Box(71,y+111,18,18).center,10,cyan);Label(102,y+104,"ACTIVE",18,cyan,true);}
                     else Button(TravelBox(i),"Load & Travel",true);
                 }
                 Button(BackBox,"Back");

@@ -1,5 +1,13 @@
 # Visual effects and feedback
 
+## 18 December 2026 · Test 02M evidence
+
+On Sunlit Terrace the native composite uses 12 fixed depth-normal taps, directional light, cloud shade and stepped specular response before selecting the material band. Ink precedes shafts and the occluded silhouette. AO darkened 27,354 pixels in the paired 480 × 270 table view. The 2,048-texel sun view spans 48 m. The stream and its oblique reflection share −1.15 m.
+
+One bordered 1080p pass on the RX 6600 recorded 0 of 3,840 intervals at or above 16.7 ms. The longest was 6.1175 ms. Median intervals were 1.3320, 1.2408, 1.1646 and 1.4761 ms for High, Medium, Low and Free High respectively. Each block contained 960 uncapped intervals after warm-up. No generation-zero collections were recorded. Loading and video capture were excluded. The earlier two-region sample covered a different workload.
+
+[Review](../../Test02-Evidence/20261217-BlackShores-02M/Test02M-Review.md) · [3D proof](../../Test02-Evidence/20261217-BlackShores-02M/Test02M-3D-Proof.png) · [Measurements](../../Test02-Evidence/20261217-BlackShores-02M/Verification.json) · Awaiting Kurt and Antigravity. Test 03 stays on hold.
+
 **Dream Game · Plan 05 / 07 · Updated 17 December 2026**  
 Use motion, hue and timing to explain active threats, the already-present incursion and what the player can do next, strictly inside Red Giraffe’s 3D pixel pipeline.
 

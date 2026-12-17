@@ -1,5 +1,9 @@
 # Game Concept & Design Summary
 
+> **18 December 2026 · Test 02M | Sunlit Terrace is playable.** [Review](../Test02-Evidence/20261217-BlackShores-02M/Test02M-Review.md) · Test 03 remains on hold.
+
+### Original 02M assignment and earlier checkpoints
+
 > **17 December 2026 · Test 02L / 02L-Relief Audited → Test 02M Assigned to GPT-6.3 Astra (3D Volume, Lighting & Spatial Readability Reset: Per-Material 4–6 Band Stepped Toon + Real Contact AO & Specular Bevels + Focused `~50×50 m` Handcrafted `Sunlit Terrace` 3-Terrace Benchmark Slice + Red Giraffe Tactile Props + Visual Benchmark Pack on `D:`). Test 03 remains on hold.**
 >
 > **Historical Test 02L-Relief checkpoint · 17 December 2026:** [Play Test 02L](Test02-Evidence/20261217-BlackShores-02L-Relief/Play-BlackShores-02L.cmd) · [16-second motion study](Test02-Evidence/20261217-BlackShores-02L-Relief/Frontier-Relief.mp4) · [Comparisons](Test02-Evidence/20261217-BlackShores-02L-Relief/Frontier-Comparison.png) · [Review](Test02-Evidence/20261217-BlackShores-02L-Relief/Frontier-Review.md) · [Measurements](Test02-Evidence/20261217-BlackShores-02L-Relief/Verification.json)
@@ -60,6 +64,8 @@ need to retain their status when carried into another agent or channel.
 ------------------------------------------------------------------------
 
 ## 1. Project Direction
+
+**18 December 2026 · Test 02M review build.** Sunlit Terrace is the new startup benchmark. The courtyard uses six-value material ramps, native contact occlusion, a tighter world shadow grid and selective ink. The same 1.64 m rig stood 26 native pixels tall at arrival and 25 by the ledge, including the weapon. The other two maps retain their own palettes and remain available through Maps. The benchmark is a rendering and traversal trial. Campaign and world-scale decisions remain unchanged.
 
 **17 December 2026 · Test 02L terrain and camera revision.** Broken snowdrifts, trail markers, dark exposed rims and shaded rock faces show where the ground changes height. Tree crowns move with the wind in both regions. A fractured ring and layered ridges replace the distant spike field on Verdant Frontier. This is an implementation trial. The incursion premise and project scale remain unchanged.
 
@@ -824,6 +830,8 @@ this reference.
 
 ## 10. Decisions Still Open
 
+**Test 02M.** Compare the [outline and AO pairs](../Test02-Evidence/20261217-BlackShores-02M/Test02M-3D-Proof.png). Check the bronze pull, the table underside and the ramp from both ends. A timed player study is still needed for the under-150 ms elevation and cover target. Verify camera feel in the player because the showcase uses a detached inspection after the Fixed run. Keep the trial local to this map pending review.
+
 **Test 02L terrain revision.** Judge whether the lip is visible before committing to a descent, especially in shade. Check the low downhill orbit for boot occlusion, wind intensity, the far skyline and off-route traversal. Test 03 remains on hold.
 
 **Test 02L tree revision.** Review the shadowed clearing and creek crossing in motion, including foreground crowns and the view beneath the branches. Confirm whether the new leaf density and species silhouettes stay legible in both cameras. The earlier timing figure below belongs to the original build.
@@ -1046,6 +1054,14 @@ the next topic and use §10 for specific unresolved decisions.
 ------------------------------------------------------------------------
 
 ## 12. Current Development Stage
+
+### 18 December 2026 · Test 02M | Sunlit Terrace is playable
+
+[Play Test 02M](../Test02-Evidence/20261217-BlackShores-02M/Play-BlackShores-02M.cmd) · [71.8-second showcase](../Test02-Evidence/20261217-BlackShores-02M/Sunlit-Terrace-Showcase.mp4) · [3D proof sheet](../Test02-Evidence/20261217-BlackShores-02M/Test02M-3D-Proof.png) · [Review and fixes](../Test02-Evidence/20261217-BlackShores-02M/Test02M-Review.md) · [Verification](../Test02-Evidence/20261217-BlackShores-02M/Verification.json)
+
+Unity 6000.3.30f1 and URP 17.3.0 built Windows x64 Mono with 0 errors and 0 warnings. All 100 lane runs passed across 32,690 ticks, including both directions on the arched bridge, two stairways, deck and ramp. The 13 targeted checks included 900 Free camera samples. The three-map round trip and 109 legacy checks passed. The 22-stop showcase captured the full combo, six ghosts and slam, with zero recoveries or eye intersections. One bordered 1080p pass on the RX 6600 recorded 0 of 3,840 intervals at or above 16.7 ms. The longest was 6.1175 ms.
+
+Kurt and Antigravity still need to judge the visuals and movement. Recognition of height and cover in under 150 ms has not been measured with players. **Test 03 remains on hold.**
 
 ### 17 December 2026 · Test 02L / 02L-Relief Audited → Test 02M Assigned to GPT-6.3 Astra (3D Volume, Lighting & Spatial Readability Reset: Per-Material 4–6 Band Stepped Toon + Real Contact AO & Specular Bevels + Focused `~50×50 m` Handcrafted `Sunlit Terrace` Slice + Visual Benchmark Pack on `D:`)
 

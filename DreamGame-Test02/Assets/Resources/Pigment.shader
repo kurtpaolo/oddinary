@@ -15,6 +15,7 @@ Shader "Crossing/Pigment"{
  TEXTURE2D(_Fields);
  TEXTURE2D(_Eligible);
  TEXTURE2D(_Behind);
+ #include "TerraceLight.hlsl"
  float _Reveal,_GroundY;
  float3 _Io;
  float4 _Sky; float _Frontier;
@@ -134,7 +135,7 @@ Shader "Crossing/Pigment"{
         float halo=pow(saturate(dot(ray,_MainLightPosition.xyz)),16)*.22;
         if(_DebugField==11)return float4(1,0,0,1);
         if(_DebugField==12)return float4(Nearest(dusk),1);
-        return float4(Nearest(dusk)+halo*warmth*shaft,1);
+        return float4((_Terrace>.5?dusk:Nearest(dusk))+halo*warmth*shaft,1);
     }
     float fade=orbit?smoothstep(14,36,z):0;
     float depthBias=_EdgeDepthBias*(1+fade*7);
@@ -153,10 +154,14 @@ Shader "Crossing/Pigment"{
     // Sky bounce through foliage preserves the interior bands under passing clouds.
     if(plane>.69&&plane<.76)cloud=lerp(1,cloud,.35);
     if(plane>.765&&plane<.795)cloud=1;
-    c*=cloud;
     float fog=0;
     bool submerged=SAMPLE_TEXTURE2D(_Eligible,sampler_PointClamp,uv).a>.5;
-    if(submerged){
+    [branch]if(_Terrace>.5&&!sky){
+        float ao=Occlusion(uv,px,p,a.xyz,z,orbit);
+        if(_DebugField==13)return float4(ao.xxx,1);
+        c=TerraceTone(c,a.xyz,p,round(plane*255),ao,(1-cloud.r)/.54,actor,submerged);
+    }else c*=cloud;
+    if(submerged&&_Terrace<.5){
         // Let the water tint dominate neutral reflected masonry in deep water.
         float deep=1-smoothstep(.22,.55,c.g);
         c=lerp(c,c*float3(.54,1.10,1.08),deep);
@@ -198,7 +203,7 @@ Shader "Crossing/Pigment"{
         }
     }
     // Preserve the base palette before ink and transmissive light.
-    if(_Quant>.5)c=Nearest(c,submerged);
+    if(_Quant>.5&&_Terrace<.5)c=Nearest(c,submerged);
     if(_DebugField==12)return float4(c,1);
     if(_DebugField==11)return float4(0,SAMPLE_TEXTURE2D(_Eligible,sampler_PointClamp,uv).a,orbit&&distance(p,_WorldSpaceCameraPos)<45?fog:0,1);
     if(_Lines>.5 && mask.r>.5 && !sky && (actor||fade<1)){
@@ -215,7 +220,7 @@ Shader "Crossing/Pigment"{
             inner=inner || (same && mask.g>.8 && 1-dot(a.xyz,b.xyz)>normalBias && dot(a.xyz,_MainLightPosition.xyz)>=dot(b.xyz,_MainLightPosition.xyz));
         }
         if(outer)c=lerp(c,_Palette[1].rgb,actor?.72:(brow?.76:.36)*(1-fade));
-        else if(inner)c=lerp(c,_Palette[9].rgb,.29*(orbit?1-smoothstep(10,26,z):1));
+        else if(inner)c=lerp(c,_Palette[9].rgb,(_Terrace>.5?.049:.29)*(orbit?1-smoothstep(10,26,z):1));
     }
     // The integrated visibility field is continuous in world space. Restrict the
     // shoulder of the transfer curve so scattered light cannot lift every shadow.
@@ -223,7 +228,7 @@ Shader "Crossing/Pigment"{
     float veil=orbit?1-.90*smoothstep(25,75,distance(p,_WorldSpaceCameraPos)):1;
     float value=dot(c,float3(.21,.72,.07));
     veil*=actor?.055:submerged?.105:lerp(.41,.68,smoothstep(.01,.28,value));
-    c+=beam*warmth*veil;
+    c+=beam*warmth*veil*(_Terrace>.5?.55:1);
     // Self-hidden back faces must never recolour visible enamel.
     bool buried=!actor && SAMPLE_TEXTURE2D(_Behind,sampler_PointClamp,uv).r>.5;
     if(_DebugField==7)return float4(buried?1:0,actor?1:0,0,1);

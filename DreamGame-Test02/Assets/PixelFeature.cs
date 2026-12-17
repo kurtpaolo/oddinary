@@ -14,7 +14,7 @@ public class PixelFeature:ScriptableRendererFeature {
         pass=new Pass {renderPassEvent=RenderPassEvent.BeforeRenderingPostProcessing};
     }
     public override void AddRenderPasses(ScriptableRenderer renderer,ref RenderingData frame){
-        if(frame.cameraData.camera.name!="Scene Camera")return;
+        if(frame.cameraData.camera!=Lens.MainView)return;
         if(!paint)paint=CoreUtils.CreateEngineMaterial(Resources.Load<Shader>("Pigment"));
         pass.mat=paint;
         pass.ConfigureInput(ScriptableRenderPassInput.Depth|ScriptableRenderPassInput.Color);
@@ -55,7 +55,7 @@ public class PixelFeature:ScriptableRendererFeature {
                 b.SetRenderAttachment(behind,0);b.SetRenderAttachmentDepth(u.activeDepthTexture,AccessFlags.Read);
                 b.SetRenderFunc((Data d,RasterGraphContext c)=>c.cmd.DrawRendererList(d.list));
             }
-            using(var b=g.AddRasterRenderPass<Data>("Shoals / stepped clouds, Lab, ink, shafts",out var data)){
+            using(var b=g.AddRasterRenderPass<Data>("Grid / contact AO and material ramps or legacy Lab, ink, shafts",out var data)){
                 data.mat=mat; data.source=color;data.fields=fields;data.mask=mask;data.behind=behind;b.UseTexture(behind);
                 b.UseTexture(color);b.UseTexture(fields);b.UseTexture(mask);
                 if(u.mainShadowsTexture.IsValid())b.UseTexture(u.mainShadowsTexture);

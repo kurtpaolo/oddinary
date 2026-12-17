@@ -727,12 +727,13 @@ public partial class Valley : WorldMap {
         tide.Make("Tide basin",Site.Water,null,false);
     }
     public override void Build(){
-        if(frontier)BuildFrontier();else {
+        if(terrace)BuildTerrace();else if(frontier)BuildFrontier();else {
         Shader.SetGlobalVectorArray("_Beds",beds);
         Landing();Portal();Terraces();Sanctuary();Reef();Outcrops();Ocean();
         Physics.SyncTransforms();FinishCoast();Physics.SyncTransforms();RootPlants();}
         Animate(0);
         facetReport=$"input,output,cuts,residual,tiers,tufts,rocks,minBatter,maxBatter,minFlare,maxFlare\n{join.tested},{join.faces},{join.cuts},{join.residual},{tiers},{tufts},{rocks},{minBatter:F3},{maxBatter:F3},{minFlare:F3},{maxFlare:F3}";
+        if(terrace)facetReport=$"input,output,cuts,residual,tiers,tufts,trees\n{join.tested},{join.faces},{join.cuts},{join.residual},3,{planted},{rooted}";
         join=null;
     }
     readonly List<(Transform t,Vector3 p)> steam=new();
